@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All Logs - AI Scale</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>All Logs</h1>
+    <p><a href="/">Back</a></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Time (UTC)</th>
+          <th>User</th>
+          <th>Estimate (kg)</th>
+          <th>Photo</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for log in logs %}
+        <tr>
+          <td>{{ log.timestamp }}</td>
+          <td>{{ log.user_id }}</td>
+          <td><strong>{{ '%.1f' % log.estimated_weight_kg }}</strong></td>
+          <td>
+            <a href="{{ log.image_path }}" target="_blank">
+              <img src="{{ log.image_path }}" alt="photo" style="height: 80px;"/>
+            </a>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
